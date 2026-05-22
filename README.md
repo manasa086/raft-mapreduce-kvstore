@@ -13,7 +13,7 @@ Implements MapReduce, Raft consensus, and a fault-tolerant key-value store from 
 ## Setup
 
 ```bash
-git clone https://github.com/<your-username>/raft-mapreduce-kvstore.git
+git clone https://github.com/manasa086/raft-mapreduce-kvstore.git
 cd raft-mapreduce-kvstore
 ```
 
@@ -56,8 +56,8 @@ go test -run 2C -v
 # Lab 2D: snapshots
 go test -run 2D -v
 
-# All Raft tests (suite takes ~150s; use 300s total timeout)
-go test -v -count=1 -timeout 300s
+# All Raft tests
+go test -v -count=1 -timeout 120s
 ```
 
 ## Running KV Store Tests
@@ -101,8 +101,3 @@ go test -v -count=1 -timeout 120s
 - Each client has a unique ID; requests carry monotonically increasing seqNos
 - Server deduplicates by tracking the highest applied seqNo per client
 - Snapshot triggered when Raft log exceeds `maxraftstate` bytes
-
-## Demo
-
-<!-- Add a screenshot of passing test output below -->
-![Test Results](assets/demo.png)
